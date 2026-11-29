@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "fixblockinteractiondesync",
+	"version": "${version}",
+	"name": "FixBlockInteractionDesync",
+	"description": "Fix block interaction desync",
+	"authors": [
+		"MeltedMelt!"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": ""
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/fixblockinteractiondesync/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.meltedmelt.FixBlockInteractionDesync"
+		],
+		"client": [
+			"net.meltedmelt.client.FixBlockInteractionDesyncClient"
+		]
+	},
+	"mixins": [
+		"fixblockinteractiondesync.mixins.json",
+		{
+			"config": "fixblockinteractiondesync.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
