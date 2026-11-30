@@ -13,6 +13,6 @@
 	},
 	"mixins": [
 		"ServerGamePacketListenerImplMixin",
-		"ServerPlayerGameModeMixin",
+		"ServerPlayerGameModeMixin"
 	]
 }
