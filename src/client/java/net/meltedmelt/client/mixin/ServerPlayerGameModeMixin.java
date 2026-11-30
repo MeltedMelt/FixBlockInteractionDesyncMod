@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
+//Debug Mode
 @Mixin(ServerPlayerGameMode.class)
 public abstract class ServerPlayerGameModeMixin
 {

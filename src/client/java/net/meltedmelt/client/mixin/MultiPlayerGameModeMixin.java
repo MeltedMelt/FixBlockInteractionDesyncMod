@@ -1,10 +1,16 @@
 package net.meltedmelt.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MultiPlayerGameMode.class)
 public abstract class MultiPlayerGameModeMixin
@@ -12,18 +18,9 @@ public abstract class MultiPlayerGameModeMixin
     @Shadow
     private boolean isDestroying;
 
-    /**
-     * Can't fix... I'll find the cause later
-     * <p>Fix for  <a href="https://bugs.mojang.com/browse/MC/issues/MC-275688"></></>>
-     */
-//    @Shadow
-//    protected abstract void ensureHasSentCarriedItem();
-//
-//    @Inject(method = "startDestroyBlock", at = @At("HEAD"))
-//    private void syncSlot(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir)
-//    {
-//        this.ensureHasSentCarriedItem();
-//    }
+    @Shadow
+    @Final
+    private Minecraft minecraft;
 
     /**
      * <p>Fix for  <a href="https://bugs.mojang.com/browse/MC/issues/MC-157404"></></>>
@@ -35,5 +32,14 @@ public abstract class MultiPlayerGameModeMixin
     {
         return original && this.isDestroying;
     }
+
+//Debug Mode
+//    @Inject(method = "continueDestroyBlock", at = @At("HEAD"))
+//    private void test(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir)
+//    {
+//        var mc = Minecraft.getInstance();
+//        System.out.println("[CL] t=" + minecraft.level.getGameTime()
+//        + " main=" + minecraft.player.getMainHandItem());
+//    }
 }
 
