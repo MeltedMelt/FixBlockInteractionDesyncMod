@@ -1,9 +1,10 @@
 # FixBlockInteractionDesync
 
-## Setup
+Fix block interaction desync
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+fix from the bug that exist in Bug report
 
-## License
+Bug link
+https://bugs.mojang.com/browse/MC/issues/MC-157404 (Fixed)
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+https://bugs.mojang.com/browse/MC/issues/MC-275688 (Trying...)
