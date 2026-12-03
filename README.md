@@ -12,7 +12,9 @@ https://bugs.mojang.com/browse/MC/issues/MC-275688 (Fixed)
 Bug Analysis
 
 MC-157404 : Breaking blocks that can be instantly destroyed slowly breaks the targeted block behind them
-Cause : ... Sorry I forgot it... (because MC-275688... it make me forgot everything... sorry)
+Cause : sameDestroyTarget didn't check isDestroying.
+
+Fix : just make it check isDestroying.
 
 MC-275688 : Breaking a block and swapping hands causes a delayed break
 Cause : when you swap hands right as a block finishes breaking, the client and the server disagree about which tool you used.
